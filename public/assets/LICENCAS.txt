@@ -1,0 +1,13 @@
+Materiais de terceiros usados neste site
+========================================
+
+Logo do LinkedIn (contato, no index.html)
+Arquivo oficial de marca do LinkedIn, só reduzido, usado para linkar o perfil.
+LinkedIn é marca do respectivo dono.
+
+Fontes Plus Jakarta Sans e Geist Mono (assets/fontes)
+SIL Open Font License 1.1. O texto da licença de cada uma está em
+assets/fontes/OFL-plus-jakarta-sans.txt e assets/fontes/OFL-geist-mono.txt.
+Arquivos reduzidos aos caracteres latinos (subconjunto).
+Plus Jakarta Sans: Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
+Geist Mono: Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git)

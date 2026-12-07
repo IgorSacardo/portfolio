@@ -1,0 +1,8 @@
+# Originais de foto e imagem: carregam metadado (câmera, data, histórico de edição, às vezes GPS).
+originais/
+# Credenciais: este projeto não tem, e se um dia tiver, não sobem.
+.env
+# Lixo do Finder.
+.DS_Store
+# Arquivos que o Claude manda pelo app (capturas de tela etc.), não fazem parte do site.
+
