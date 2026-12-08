@@ -4,5 +4,3 @@ originais/
 .env
 # Lixo do Finder.
 .DS_Store
-# Arquivos que o Claude manda pelo app (capturas de tela etc.), não fazem parte do site.
-
