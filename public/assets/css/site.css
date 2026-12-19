@@ -168,6 +168,7 @@ a:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; border-
 .rodape__links a { padding: 12px 0; color: var(--suave); text-decoration: none; }
 .menu a:hover,
 .rodape__links a:hover { color: var(--texto); }
+.menu a[aria-current="page"] { color: var(--texto); }
 
 /* Hero */
 
@@ -235,7 +236,8 @@ a:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; border-
   padding: clamp(72px, 9vw, 128px) var(--margem) 0;
 }
 .secao--ultima { padding-bottom: clamp(72px, 9vw, 128px); }
-.secao h2 {
+.secao > h1,
+.secao > h2 {
   font-size: clamp(30px, 2.5vw + 20px, 38px);
   font-weight: 600;
   line-height: 1.1;
@@ -330,6 +332,155 @@ a:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; border-
   background: var(--indigo-claro);
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
+
+/* Estudos */
+
+.estudos__intro {
+  max-width: 640px;
+  margin-top: 24px;
+  font-size: clamp(17px, 0.4vw + 15px, 20px);
+  line-height: 1.7;
+  color: var(--corpo);
+  text-wrap: pretty;
+}
+.estudos__data {
+  margin-top: 12px;
+  font-family: var(--fonte-mono);
+  font-size: 13px;
+  color: var(--suave);
+  text-transform: uppercase;
+}
+.estudos__mais { margin-top: 32px; font-size: 16px; }
+
+/* A árvore é feita só de listas: cada item desenha a própria linha vertical (::before)
+   e o "cotovelo" que liga a linha ao título (::after). No último item a linha para no cotovelo. */
+.arvore { max-width: 780px; margin-top: 44px; }
+.arvore__raiz { font-family: var(--fonte-mono); font-size: 14px; line-height: 1; color: var(--indigo); }
+.ramos,
+.etapas { margin: 0; padding: 0; list-style: none; }
+.ramos { margin: 10px 0 0 6px; }
+.etapas { margin-top: 12px; }
+
+.ramo,
+.etapa { position: relative; }
+.ramo { --cotovelo: 15px; --subida: 0px; padding-left: clamp(24px, 4vw, 32px); }
+.ramo:first-child { --subida: 10px; }
+.ramo:not(:last-child) { padding-bottom: 40px; }
+.etapa { --cotovelo: 12px; --subida: 0px; padding-left: 40px; }
+.etapa:first-child { --subida: 8px; }
+.etapa:not(:last-child) { padding-bottom: 24px; }
+
+.ramo::before,
+.etapa::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(-1 * var(--subida));
+  bottom: 0;
+  border-left: 1px solid var(--linha-tempo);
+}
+.ramo:last-child::before,
+.etapa:last-child::before { bottom: auto; height: calc(var(--cotovelo) + var(--subida)); }
+.ramo::after,
+.etapa::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: var(--cotovelo);
+  border-top: 1px solid var(--linha-tempo);
+}
+.ramo::after { width: clamp(14px, 3vw, 22px); }
+.etapa::after { width: 20px; }
+
+.ramo__nome {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 30px;
+  letter-spacing: -0.01em;
+  color: var(--texto);
+}
+
+.etapa__titulo {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.01em;
+  color: var(--texto);
+}
+.etapa__titulo::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 6px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--indigo-claro);
+  box-shadow: 0 0 0 4px var(--fundo);
+}
+.etapa--depois .etapa__titulo::before {
+  background: var(--fundo);
+  box-shadow: inset 0 0 0 1px var(--tracejado), 0 0 0 4px var(--fundo);
+}
+.etapa__status {
+  margin-top: 2px;
+  font-family: var(--fonte-mono);
+  font-size: 12px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--suave);
+}
+.etapa--agora .etapa__status { color: var(--indigo); }
+
+.etapa__topicos { margin-top: 10px; }
+.etapa__topicos > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  font-size: 15px;
+  color: var(--indigo);
+  cursor: pointer;
+  list-style: none;
+}
+.etapa__topicos > summary::-webkit-details-marker { display: none; }
+.etapa__topicos > summary::before {
+  content: "";
+  width: 8px;
+  height: 10px;
+  background: var(--indigo-claro);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transition: transform .2s ease;
+}
+.etapa__topicos[open] > summary::before { transform: rotate(90deg); }
+.etapa__topicos > summary:hover { color: var(--indigo-forte); }
+.etapa__topicos > summary:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; border-radius: 4px; }
+
+.topicos {
+  counter-reset: topico;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 640px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--corpo);
+}
+.topicos li { position: relative; padding-left: 32px; counter-increment: topico; }
+.topicos li::before {
+  content: counter(topico, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  font-family: var(--fonte-mono);
+  font-size: 13px;
+  color: var(--indigo);
+}
+.topicos code { font-family: var(--fonte-mono); font-size: .9em; color: var(--texto); }
 
 /* Rodapé */
 
