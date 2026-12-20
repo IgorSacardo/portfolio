@@ -25,6 +25,8 @@
   --linha: #ecebf0;
   --borda: #e2e1e8;
   --pilula: #f2f2f4;
+  --guia: #d6d4de;
+  --selo-fundo: #ece6fd;
   --linha-tempo: #e1e1e8;
   --tracejado: #c9c9d2;
   --caixa: #f4f4f7;
@@ -341,22 +343,41 @@ a:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; border-
   letter-spacing: -0.015em;
 }
 
+/* Seções em colunas */
+
+.bloco { border-bottom: 1px solid var(--linha); }
+.bloco__interno {
+  max-width: calc(var(--largura) + 2 * var(--margem));
+  margin: 0 auto;
+  padding: clamp(56px, 6.2vw, 90px) var(--margem);
+  display: grid;
+  gap: 24px;
+}
+.bloco__titulo {
+  max-width: 280px;
+  font-size: clamp(30px, 1.4vw + 20px, 40px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--texto);
+}
+
+@media (min-width: 880px) {
+  .bloco__interno { grid-template-columns: 4fr 9fr; gap: 0; align-items: start; }
+}
+
 /* Sobre mim */
 
-.sobre { margin-top: 36px; display: flex; flex-direction: column; gap: clamp(40px, 6vw, 80px); }
-.sobre__texto {
-  max-width: 640px;
-  font-size: clamp(17px, 0.4vw + 15px, 20px);
-  line-height: 1.7;
+.sobre__texto,
+.estudando__texto {
+  max-width: 780px;
+  font-size: clamp(18px, 0.6vw + 13.4px, 22px);
+  line-height: 1.57;
+  letter-spacing: -0.005em;
   color: var(--corpo);
   text-wrap: pretty;
 }
-.sobre__texto p + p { margin-top: 1.7em; }
-
-@media (min-width: 880px) {
-  .sobre { flex-direction: row; align-items: flex-start; }
-  .sobre__texto { flex: 1 1 460px; min-width: 0; }
-}
+.sobre__texto p + p { margin-top: 0.9em; }
 
 /* Experiência */
 
@@ -447,7 +468,6 @@ a:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; border-
   color: var(--suave);
   text-transform: uppercase;
 }
-.estudos__mais { margin-top: 32px; font-size: 16px; }
 
 .arvore { max-width: 780px; margin-top: 44px; }
 .arvore__raiz { font-family: var(--fonte-mono); font-size: 14px; line-height: 1; color: var(--indigo); }
@@ -576,6 +596,47 @@ a:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; border-
   color: var(--indigo);
 }
 .topicos code { font-family: var(--fonte-mono); font-size: .9em; color: var(--texto); }
+
+/* Estudando agora */
+
+.estudando { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; min-width: 0; }
+.estudando .arvore { margin-top: 0; }
+.estudando__mais { font-size: 17px; line-height: 1.7; }
+
+.arvore--resumo .ramos { margin: 9px 0 0 6px; }
+.arvore--resumo .ramo { --cotovelo: 20px; --subida: 0px; padding-left: 24px; }
+.arvore--resumo .etapas { margin: 0 0 0 5px; }
+.arvore--resumo .etapa {
+  --cotovelo: 20px;
+  --subida: 0px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 8.25px 0 8.25px 47px;
+}
+.arvore--resumo .ramo::before,
+.arvore--resumo .etapa::before { top: 0; bottom: 0; height: auto; border-left-color: var(--guia); }
+.arvore--resumo .ramo::after { width: 14px; border-top-color: var(--guia); }
+.arvore--resumo .etapa::after { width: 10px; border-top-color: var(--guia); }
+.arvore--resumo .ramo__nome { line-height: 40px; }
+.arvore--resumo .etapa__titulo { font-size: 18px; line-height: 1.3; }
+.arvore--resumo .etapa__titulo::before {
+  left: 23px;
+  top: 15px;
+  width: 10px;
+  height: 10px;
+  background: var(--indigo);
+  box-shadow: none;
+}
+.arvore--resumo .etapa__status {
+  margin: 0;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--selo-fundo);
+  color: var(--indigo-forte);
+  line-height: 1.15;
+}
 
 /* Rodapé */
 

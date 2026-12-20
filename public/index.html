@@ -89,9 +89,9 @@
       </div>
     </section>
 
-    <section class="secao" id="sobre-mim" aria-labelledby="sobre-mim-titulo">
-      <h2 id="sobre-mim-titulo">Sobre mim:</h2>
-      <div class="sobre">
+    <section class="bloco" id="sobre-mim" aria-labelledby="sobre-mim-titulo">
+      <div class="bloco__interno">
+        <h2 class="bloco__titulo" id="sobre-mim-titulo">Sobre mim:</h2>
         <div class="sobre__texto">
           <p>Estou me formando em Sistemas de Informação na FAFRAM, onde <span class="destaque">fundei e presidi uma empresa júnior de tecnologia</span> e desenvolvi projetos para clientes reais com outros estudantes.</p>
           <p>Agora, <span class="destaque">busco meu primeiro emprego como dev</span>.</p>
@@ -99,26 +99,28 @@
       </div>
     </section>
 
-    <section class="secao" id="estudos" aria-labelledby="estudos-titulo">
-      <h2 id="estudos-titulo">Estudando agora:</h2>
-      <p class="estudos__intro">Estou revisando Java desde o começo, com Anki, anotações e prática.</p>
-
-      <div class="arvore">
-        <p class="arvore__raiz" aria-hidden="true">estudos/</p>
-        <ul class="ramos">
-          <li class="ramo">
-            <h3 class="ramo__nome">Java</h3>
-            <ol class="etapas">
-              <li class="etapa etapa--agora">
-                <h4 class="etapa__titulo">O básico da linguagem Java</h4>
-                <p class="etapa__status">Agora</p>
+    <section class="bloco" id="estudos" aria-labelledby="estudos-titulo">
+      <div class="bloco__interno">
+        <h2 class="bloco__titulo" id="estudos-titulo">Estudando agora:</h2>
+        <div class="estudando">
+          <p class="estudando__texto">Estou revisando Java desde o começo, com Anki, anotações e prática.</p>
+          <div class="arvore arvore--resumo">
+            <p class="arvore__raiz" aria-hidden="true">estudos/</p>
+            <ul class="ramos">
+              <li class="ramo">
+                <h3 class="ramo__nome">Java</h3>
+                <ol class="etapas">
+                  <li class="etapa etapa--agora">
+                    <h4 class="etapa__titulo">O básico da linguagem Java</h4>
+                    <p class="etapa__status">Agora</p>
+                  </li>
+                </ol>
               </li>
-            </ol>
-          </li>
-        </ul>
+            </ul>
+          </div>
+          <p class="estudando__mais"><a href="/estudos">Ver o roadmap completo <span aria-hidden="true">→</span></a></p>
+        </div>
       </div>
-
-      <p class="estudos__mais"><a href="/estudos">Ver o roadmap completo <span aria-hidden="true">→</span></a></p>
     </section>
 
     <section class="secao secao--ultima" id="experiencia" aria-labelledby="experiencia-titulo">
