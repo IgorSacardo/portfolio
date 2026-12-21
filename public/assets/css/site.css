@@ -270,14 +270,27 @@ a:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; border-
 
 /* Hero */
 
-.hero { border-bottom: 1px solid var(--linha); }
+.hero {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 70px);
+  min-height: calc(100svh - 70px);
+  border-bottom: 1px solid var(--linha);
+}
 .hero__interno {
+  flex: 1 0 auto;
+  width: 100%;
   max-width: calc(var(--largura) + 2 * var(--margem));
   margin: 0 auto;
   padding: clamp(40px, 6.7vw, 96px) var(--margem) clamp(56px, 6.7vw, 96px);
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: clamp(48px, 7vw, 96px);
+}
+
+@media (min-width: 680px) {
+  .hero { min-height: calc(100vh - 74px); min-height: calc(100svh - 74px); }
 }
 
 .identidade { display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -397,7 +410,7 @@ a:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; border-
   top: 6px;
   width: 10px;
   height: 10px;
-  border-radius: 50%;
+  border-radius: 2px;
   background: var(--indigo);
   box-shadow: 0 0 0 5px var(--fundo);
 }
@@ -453,11 +466,11 @@ a:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; border-
   content: "";
   position: absolute;
   left: 0;
-  top: calc(0.825em - 5.25px);
+  top: calc(0.825em - 4px);
   width: 8px;
-  height: 10.5px;
+  height: 8px;
+  border-radius: 2px;
   background: var(--indigo-claro);
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 
 /* Estudos */
@@ -539,7 +552,7 @@ a:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; border-
   top: 6px;
   width: 11px;
   height: 11px;
-  border-radius: 50%;
+  border-radius: 2px;
   background: var(--indigo-claro);
   box-shadow: 0 0 0 4px var(--fundo);
 }
